@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>✨ 送你的小游戏屋</title>
-<style>html,body{margin:0;padding:0;background:#0b0f14;color:#e8edf3;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}*{box-sizing:border-box}button{font-family:inherit}#toyTopBar span,#toyTopBar button{white-space:nowrap}#toyTopBar button{flex:0 0 auto}#toyTopBar{overflow-x:auto}@media(max-width:760px){#toyTopBar>span:first-child span{display:none}}/* 专属口令锁 */#lock{position:fixed;inset:0;z-index:200000;background:radial-gradient(circle at 50% 30%,#16324e,#070c14 75%);display:flex;align-items:center;justify-content:center;padding:20px}#lock.hide{display:none}.lockBox{width:min(360px,92%);background:rgba(9,16,26,.95);border:1.5px solid #f5c96b;border-radius:14px;padding:22px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}.lockBox h2{color:#f5c96b;font-size:26px;letter-spacing:3px;margin-bottom:6px}.lockBox p{color:#8fa8c4;font-size:12px;margin-bottom:16px}#lockPwd{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #2e4a6b;background:#0d1724;color:#e8eef8;font-size:15px;text-align:center;outline:none;user-select:text;-webkit-user-select:text}#lockPwd:focus{border-color:#f5c96b}#lockGo{margin-top:12px;width:100%;background:linear-gradient(90deg,#c99a2e,#f5c96b);color:#1a1305;border:none;border-radius:9px;padding:10px 0;font-size:15px;font-weight:800;letter-spacing:2px;cursor:pointer}#lockMsg{margin-top:8px;font-size:12px;color:#ff9a9a;min-height:16px}/* 解锁后的小欢迎卡（手机竖屏优先） */#welcome{position:fixed;inset:0;z-index:150000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,12,20,.74);backdrop-filter:blur(4px)}#welcome.hide{display:none}.wCard{width:min(340px,92%);background:linear-gradient(160deg,#1a2433,#111822);border:1px solid rgba(245,201,107,.45);border-radius:18px;padding:26px 22px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}.wIcon{font-size:26px;margin-bottom:6px}.wTitle{color:#f5c96b;font-size:18px;font-weight:700;letter-spacing:1px;margin-bottom:10px}.wText{color:#c9d6e6;font-size:14px;line-height:1.9;margin:0 0 18px}.wBtns{display:flex;flex-direction:column;gap:9px}.wBtns button{width:100%;padding:11px 0;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid rgba(245,201,107,.45);background:rgba(245,201,107,.1);color:#f5c96b}.wBtns button:last-child{background:linear-gradient(90deg,#c99a2e,#f5c96b);color:#1a1305;border:none}@media(max-width:400px){.wCard{padding:20px 16px}.wText{font-size:13px}}</style>
+<style>html,body{margin:0;padding:0;background:#0b0f14;color:#e8edf3;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}*{box-sizing:border-box}button{font-family:inherit}#toyTopBar span,#toyTopBar button{white-space:nowrap}#toyTopBar button{flex:0 0 auto}#toyTopBar{overflow-x:auto}@media(max-width:760px){#toyTopBar>span:first-child span{display:none}}/* 专属口令锁 */#lock{position:fixed;inset:0;z-index:200000;background:radial-gradient(circle at 50% 30%,#16324e,#070c14 75%);display:flex;align-items:center;justify-content:center;padding:20px}#lock.hide{display:none}.lockBox{width:min(360px,92%);background:rgba(9,16,26,.95);border:1.5px solid #f5c96b;border-radius:14px;padding:22px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}.lockBox h2{color:#f5c96b;font-size:26px;letter-spacing:3px;margin-bottom:6px}.lockBox p{color:#8fa8c4;font-size:12px;margin-bottom:16px}#lockPwd{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #2e4a6b;background:#0d1724;color:#e8eef8;font-size:15px;text-align:center;outline:none;user-select:text;-webkit-user-select:text}#lockPwd:focus{border-color:#f5c96b}#lockGo{margin-top:12px;width:100%;background:linear-gradient(90deg,#c99a2e,#f5c96b);color:#1a1305;border:none;border-radius:9px;padding:10px 0;font-size:15px;font-weight:800;letter-spacing:2px;cursor:pointer}#lockMsg{margin-top:8px;font-size:12px;color:#ff9a9a;min-height:16px}/* 解锁后的小欢迎卡（手机竖屏优先） */#welcome{position:fixed;inset:0;z-index:150000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,12,20,.74);backdrop-filter:blur(4px)}#welcome.hide{display:none}.wCard{width:min(340px,92%);background:linear-gradient(160deg,#1a2433,#111822);border:1px solid rgba(245,201,107,.45);border-radius:18px;padding:26px 22px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}#starCanvas{display:block;margin:0 auto 2px;width:110px;height:110px;cursor:pointer;touch-action:manipulation}#starLine{color:#f5c96b;font-size:13px;min-height:18px;margin:-4px 0 10px;letter-spacing:.5px;transition:opacity .5s}.wTitle{color:#f5c96b;font-size:18px;font-weight:700;letter-spacing:1px;margin-bottom:10px}.wText{color:#c9d6e6;font-size:14px;line-height:1.9;margin:0 0 18px}.wBtns{display:flex;flex-direction:column;gap:9px}.wBtns button{width:100%;padding:11px 0;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid rgba(245,201,107,.45);background:rgba(245,201,107,.1);color:#f5c96b}.wBtns button:last-child{background:linear-gradient(90deg,#c99a2e,#f5c96b);color:#1a1305;border:none}@media(max-width:400px){.wCard{padding:20px 16px}.wText{font-size:13px}}</style>
 </head>
 <body>
 <div id="lock"><div class="lockBox"><h2>✨ 送你的小游戏屋</h2><p>专属入口 · 请输入口令</p><input id="lockPwd" type="text" placeholder="输入口令" autocomplete="off" autocapitalize="off" spellcheck="false"/><button id="lockGo">进入</button><div id="lockMsg"></div></div></div>
-<div id="welcome"><div class="wCard"><div class="wIcon">✨</div><div class="wTitle">给你做了个小屋</div><p class="wText">不用会数学，随便点点就好。<br/>进来逛逛吧。</p><div class="wBtns"><button id="wGo">🎲 直接逛逛</button></div></div></div>
+<div id="welcome"><div class="wCard"><canvas id="starCanvas" width="160" height="160" title="点一下"></canvas><div class="wTitle">给你做了个小屋</div><p class="wText">不用会数学，随便点点就好。<br/>进来逛逛吧。</p><div id="starLine"></div><div class="wBtns"><button id="wGo">🎲 直接逛逛</button></div></div></div>
 <div id="toyOverlay" style="min-height:100vh;background:#0b0f14;overflow:auto;display:block;">
 <div id="toyTopBar" style="position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 24px;background:rgba(11,15,20,.95);border-bottom:1px solid #232c36;">
 <span style="font-size:16px;font-weight:600;color:#e8edf3;">✨ 送你的小游戏屋 <span style="font-size:12px;color:#8b97a6;font-weight:400;margin-left:8px;">拧一下，看看公式会怎样</span></span>
@@ -2618,6 +2618,72 @@ window.toggleToyOverlay=function(show){
     if(!btns.length) return;
     btns[Math.floor(Math.random()*btns.length)].click();
   };
+})();
+</script>
+<script>
+(function(){
+  var cv = document.getElementById('starCanvas');
+  var line = document.getElementById('starLine');
+  if(!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var S = 160, cx = S/2, cy = S/2, R = 56, drawn = false, raf = null;
+  function starPath(upto){
+    ctx.beginPath();
+    var N = 360, end = Math.max(1, Math.round(N * upto));
+    for(var i=0;i<=end;i++){
+      var t = i/N * Math.PI * 2 - Math.PI/2;
+      var r = R * (1 - 0.62 * Math.abs(Math.sin(2.5 * t)));
+      var x = cx + r * Math.cos(t), y = cy + r * Math.sin(t);
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+  }
+  function idle(){
+    ctx.clearRect(0,0,S,S);
+    starPath(1);
+    ctx.strokeStyle = 'rgba(245,201,107,.28)'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = 'rgba(245,201,107,.55)';
+    ctx.beginPath(); ctx.arc(cx,cy,3.2,0,Math.PI*2); ctx.fill();
+  }
+  function draw(){
+    if(drawn) return; drawn = true;
+    cancelAnimationFrame(raf);
+    var t0 = performance.now(), DUR = 1100;
+    function frame(now){
+      var p = Math.min(1, (now - t0) / DUR);
+      var ease = 1 - Math.pow(1-p, 3);
+      ctx.clearRect(0,0,S,S);
+      ctx.save();
+      ctx.shadowColor = 'rgba(245,201,107,.75)'; ctx.shadowBlur = 16;
+      starPath(ease);
+      ctx.fillStyle = 'rgba(245,201,107,.16)'; ctx.fill();
+      ctx.strokeStyle = '#f5c96b'; ctx.lineWidth = 2.4; ctx.lineJoin = 'round'; ctx.stroke();
+      ctx.restore();
+      if(p < 1){ raf = requestAnimationFrame(frame); }
+      else {
+        if(line) line.textContent = '给你留了一颗，别走丢';
+        glow();
+      }
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function glow(){
+    var a = 0;
+    function pulse(){
+      a += 0.04;
+      ctx.clearRect(0,0,S,S);
+      ctx.save();
+      var b = 10 + 7 * Math.sin(a);
+      ctx.shadowColor = 'rgba(245,201,107,.8)'; ctx.shadowBlur = b;
+      starPath(1);
+      ctx.fillStyle = 'rgba(245,201,107,.2)'; ctx.fill();
+      ctx.strokeStyle = '#f5c96b'; ctx.lineWidth = 2.4; ctx.lineJoin = 'round'; ctx.stroke();
+      ctx.restore();
+      raf = requestAnimationFrame(pulse);
+    }
+    pulse();
+  }
+  cv.addEventListener('click', draw);
+  idle();
 })();
 </script>
 <script>(function(){var PASS="古灵精怪小恶魔";var lock=document.getElementById("lock"),inp=document.getElementById("lockPwd"),msg=document.getElementById("lockMsg"),go=document.getElementById("lockGo");function tryUnlock(){if(inp.value.trim()===PASS){lock.classList.add("hide");}else{msg.textContent="口令不对哦～";inp.value="";inp.focus();}}go.onclick=tryUnlock;inp.addEventListener("keydown",function(e){if(e.key==="Enter")tryUnlock();});setTimeout(function(){inp.focus();},100);if(location.protocol.indexOf("http")===0){var l=document.createElement("link");l.rel="manifest";l.href="./manifest.json";document.head.appendChild(l);if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}}var w=document.getElementById("welcome"),wGo=document.getElementById("wGo");wGo.onclick=function(){if(w)w.classList.add("hide");};})();</script>

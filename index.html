@@ -8,14 +8,14 @@
 </head>
 <body>
 <div id="lock"><div class="lockBox"><h2>✨ 送你的小游戏屋</h2><p>专属入口 · 请输入口令</p><input id="lockPwd" type="text" placeholder="输入口令" autocomplete="off" autocapitalize="off" spellcheck="false"/><button id="lockGo">进入</button><div id="lockMsg"></div></div></div>
-<div id="welcome"><div class="wCard"><div class="wIcon">✨</div><div class="wTitle">给你做了个小屋</div><p class="wText">不用会数学，随便点点就好。<br/>想先听我说一句，还是直接逛逛？</p><div class="wBtns"><button id="wTalk">💌 先听我说一句</button><button id="wGo">🎲 直接逛逛</button></div></div></div>
+<div id="welcome"><div class="wCard"><div class="wIcon">✨</div><div class="wTitle">给你做了个小屋</div><p class="wText">不用会数学，随便点点就好。<br/>进来逛逛吧。</p><div class="wBtns"><button id="wGo">🎲 直接逛逛</button></div></div></div>
 <div id="toyOverlay" style="min-height:100vh;background:#0b0f14;overflow:auto;display:block;">
 <div id="toyTopBar" style="position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 24px;background:rgba(11,15,20,.95);border-bottom:1px solid #232c36;">
 <span style="font-size:16px;font-weight:600;color:#e8edf3;">✨ 送你的小游戏屋 <span style="font-size:12px;color:#8b97a6;font-weight:400;margin-left:8px;">拧一下，看看公式会怎样</span></span>
 <span style="display:flex;gap:8px;align-items:center">
 <button id="catFn" onclick="switchCat('fn')" style="background:#f5b942;color:#0b0f14;border:0;border-radius:18px;padding:6px 16px;font-size:13px;font-weight:600;cursor:pointer;">公式玩具</button>
 <button id="catEq" onclick="switchCat('eq')" style="background:transparent;color:#e8edf3;border:1px solid #3a4552;border-radius:18px;padding:6px 16px;font-size:13px;cursor:pointer;">方程 · 游戏</button>
-<button onclick="bxSurprise()" style="background:transparent;color:#f5b942;border:1px solid rgba(245,185,66,.45);border-radius:18px;padding:6px 14px;font-size:13px;cursor:pointer;">💌 悄悄话</button><button onclick="bxRandomPlay()" style="background:transparent;color:#e8edf3;border:1px solid #3a4552;border-radius:18px;padding:6px 14px;font-size:13px;cursor:pointer;">🎲 随机玩</button>
+<button onclick="bxRandomPlay()" style="background:transparent;color:#e8edf3;border:1px solid #3a4552;border-radius:18px;padding:6px 14px;font-size:13px;cursor:pointer;">🎲 随机玩</button>
 </span></div>
 <div id="toyQuickBar" style="position:sticky;top:50px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 24px;background:rgba(11,15,20,.96);border-bottom:1px solid #232c36">
 <span style="font-size:11.5px;color:#8b97a6;margin-right:4px">直达</span>
@@ -2613,36 +2613,13 @@ window.toggleToyOverlay=function(show){
 </script>
 <script>
 (function(){
-  var LINES = [
-    '今天也辛苦啦，来拧一个公式放松一下吧～',
-    '你随便拖拖滑块就好，我在旁边陪着你。',
-    '这些曲线再好看，也没有你好看。',
-    '不用会数学，点开一个玩玩，开心最重要。',
-    '玩累了就歇会儿，这份小礼物一直都在。',
-    '和你一起玩，比什么小游戏都好玩。'
-  ];
-  var idx = 0, box = null, timer = null;
-  function show(msg){
-    if(!box){
-      box = document.createElement('div');
-      box.style.cssText = 'position:fixed;right:22px;bottom:24px;z-index:100000;max-width:300px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#2a1f16,#1a2230);border:1px solid rgba(245,185,66,.45);box-shadow:0 12px 36px rgba(0,0,0,.5);color:#ffe3ad;font-size:14px;line-height:1.7;cursor:pointer;transition:opacity .35s,transform .35s;transform:translateY(10px);opacity:0';
-      document.body.appendChild(box);
-    }
-    box.textContent = '💌 ' + msg;
-    box.style.opacity = '1'; box.style.transform = 'translateY(0)';
-    box.onclick = function(){ box.style.opacity = '0'; };
-    clearTimeout(timer);
-    timer = setTimeout(function(){ if(box) box.style.opacity = '0'; }, 4200);
-  }
-  window.bxSurprise = function(){ show(LINES[idx % LINES.length]); idx++; };
   window.bxRandomPlay = function(){
     var btns = Array.prototype.slice.call(document.querySelectorAll('#toyQuickBar .qbtn'));
     if(!btns.length) return;
     btns[Math.floor(Math.random()*btns.length)].click();
-    show('随机挑了一个，玩玩看～');
   };
 })();
 </script>
-<script>(function(){var PASS="古灵精怪小恶魔";var lock=document.getElementById("lock"),inp=document.getElementById("lockPwd"),msg=document.getElementById("lockMsg"),go=document.getElementById("lockGo");function tryUnlock(){if(inp.value.trim()===PASS){lock.classList.add("hide");}else{msg.textContent="口令不对哦～";inp.value="";inp.focus();}}go.onclick=tryUnlock;inp.addEventListener("keydown",function(e){if(e.key==="Enter")tryUnlock();});setTimeout(function(){inp.focus();},100);if(location.protocol.indexOf("http")===0){var l=document.createElement("link");l.rel="manifest";l.href="./manifest.json";document.head.appendChild(l);if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}}var w=document.getElementById("welcome"),wTalk=document.getElementById("wTalk"),wGo=document.getElementById("wGo");function closeW(){if(w)w.classList.add("hide");}wTalk.onclick=function(){closeW();if(window.bxSurprise)window.bxSurprise();};wGo.onclick=closeW;})();</script>
+<script>(function(){var PASS="古灵精怪小恶魔";var lock=document.getElementById("lock"),inp=document.getElementById("lockPwd"),msg=document.getElementById("lockMsg"),go=document.getElementById("lockGo");function tryUnlock(){if(inp.value.trim()===PASS){lock.classList.add("hide");}else{msg.textContent="口令不对哦～";inp.value="";inp.focus();}}go.onclick=tryUnlock;inp.addEventListener("keydown",function(e){if(e.key==="Enter")tryUnlock();});setTimeout(function(){inp.focus();},100);if(location.protocol.indexOf("http")===0){var l=document.createElement("link");l.rel="manifest";l.href="./manifest.json";document.head.appendChild(l);if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}}var w=document.getElementById("welcome"),wGo=document.getElementById("wGo");wGo.onclick=function(){if(w)w.classList.add("hide");};})();</script>
 </body>
 </html>
